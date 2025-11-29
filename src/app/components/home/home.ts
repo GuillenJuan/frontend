@@ -8,20 +8,19 @@ import { HousingService } from '../housing-service';
   selector: 'app-home',
   imports: [CommonModule, HousingLocation],
   templateUrl: './home.html',
-  styleUrl: './home.css',
+  styleUrl: './home.css'
 })
 export class Home {
+  
   housingLocationList: HousingLocationInterface[] = [];
   housingService: HousingService = inject(HousingService);
   filteredLocationList: HousingLocationInterface[] = [];
-
+  
   constructor() {
-    this.housingService
-      .getAllHousingLocations()
-      .then((housingLocationList: HousingLocationInterface[]) => {
-        this.housingLocationList = housingLocationList;
-        this.filteredLocationList = housingLocationList;
-      });
+    this.housingService.getAllHousingLocations().then((housingLocationList: HousingLocationInterface[]) => {
+      this.housingLocationList = housingLocationList;
+      this.filteredLocationList = housingLocationList;
+    })
   }
 
   filterResults(text: string) {
@@ -29,10 +28,10 @@ export class Home {
       this.filteredLocationList = this.housingLocationList;
       return;
     } else {
-      this.filteredLocationList = this.housingLocationList.filter(
-        (HousingLocation) =>
-          HousingLocation?.city.toLowerCase().includes(text.toLowerCase())
-      );
+      this.filteredLocationList = this.housingLocationList.filter((HousingLocation) =>
+        HousingLocation?.city.toLowerCase().includes(text.toLowerCase())
+      )
     }
   }
+  
 }

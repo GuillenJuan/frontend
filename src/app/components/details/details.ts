@@ -9,9 +9,10 @@ import { FormControl, FormGroup, ReactiveFormsModule } from '@angular/forms';
   selector: 'app-details',
   imports: [CommonModule, ReactiveFormsModule],
   templateUrl: './details.html',
-  styleUrl: './details.css',
+  styleUrls: ['./details.css']   // 👈 corregido (debe ser styleUrls en plural)
 })
 export class Details {
+
   route: ActivatedRoute = inject(ActivatedRoute);
   housingService = inject(HousingService);
   housingLocation: HousingLocationInterface | undefined;
@@ -20,8 +21,9 @@ export class Details {
     const housingLocationId = parseInt(this.route.snapshot.params['id'], 10);
     this.housingService.getHousingLocationById(housingLocationId).then((housingLocation) => {
       this.housingLocation = housingLocation;
-      })
-    }
+    })
+  }
+
   formAngular = new FormGroup({
     firstName: new FormControl(''),
     lastName: new FormControl(''),
@@ -32,7 +34,8 @@ export class Details {
     this.housingService.submitApplication(
       this.formAngular.value.firstName ?? '',
       this.formAngular.value.lastName ?? '',
-      this.formAngular.value.email ?? ''
-    );
+      this.formAngular.value.email ?? '',
+    )
   }
+
 }
